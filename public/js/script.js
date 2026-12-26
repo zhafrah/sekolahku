@@ -1,67 +1,69 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Menu hamburger untuk tampilan HP
-  const menuToggle = document.querySelector(".menu-toggle");
-  const navMenu = document.querySelector(".nav-menu");
+ // MENU NAVIGASI MOBILE
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
 
-  if (menuToggle && navMenu) {
-    menuToggle.addEventListener("click", function () {
-      navMenu.classList.toggle("active");
-    });
-  }
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
 
-  // Tahun otomatis di footer
-  const yearElements = document.querySelectorAll("#year");
+            const isExpanded = navMenu.classList.contains("active");
 
-  yearElements.forEach(function (element) {
-    element.textContent = new Date().getFullYear();
-  });
+            menuToggle.setAttribute("aria-expanded", isExpanded);
+            menuToggle.innerHTML = isExpanded ? "✕" : "☰";
+        });
 
-  // Form pencarian sekolah di halaman beranda
-  const searchForm = document.getElementById("searchForm");
-  const searchInput = document.getElementById("searchInput");
-  const jenjangSelect = document.getElementById("jenjang");
-
-  if (searchForm && searchInput && jenjangSelect) {
-    searchForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      const keyword = searchInput.value.trim();
-      const jenjang = jenjangSelect.value;
-
-      const params = new URLSearchParams();
-
-      if (keyword !== "") {
-        params.set("q", keyword);
-      }
-
-      if (jenjang !== "all") {
-        params.set("jenjang", jenjang);
-      }
-
-      let tujuan = "pages/sekolah.html";
-      const queryString = params.toString();
-
-      if (queryString !== "") {
-        tujuan += "?" + queryString;
-      }
-
-      window.location.href = tujuan;
-    });
-  }
-
-  // Menandai menu navigasi yang sedang dibuka
-  const currentPage = window.location.pathname.split("/").pop();
-  const navLinks = document.querySelectorAll(".nav-link");
-
-  navLinks.forEach(function (link) {
-    const linkPage = link.getAttribute("href");
-
-    if (linkPage) {
-      const linkFile = linkPage.split("/").pop().split("?")[0];
-
-      if (linkFile === currentPage) {
-        link.classList.add("active");
-      }
+        navMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navMenu.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.innerHTML = "☰";
+            });
+        });
     }
-  });
+
+    // PILIH JENJANG SMA ATAU SMK
+    const pilihanJenjang = document.querySelectorAll(
+        'input[name="jenjang"]'
+    );
+
+    pilihanJenjang.forEach(function (input) {
+        input.addEventListener("change", function () {
+            if (this.checked) {
+                window.location.href =
+                    "/peta?jenjang=" + encodeURIComponent(this.value);
+            }
+        });
+    });
+
+    // ANIMASI SAAT BAGIAN HALAMAN MUNCUL
+    const animatedElements = document.querySelectorAll(
+        ".statistics, .features, .cta-section"
+    );
+
+    animatedElements.forEach(function (element) {
+        element.classList.add("reveal-on-scroll");
+    });
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        animatedElements.forEach(function (element) {
+            observer.observe(element);
+        });
+    } else {
+        animatedElements.forEach(function (element) {
+            element.classList.add("is-visible");
+        });
+    }
+
 });

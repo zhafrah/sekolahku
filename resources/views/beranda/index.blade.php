@@ -7,8 +7,7 @@
     <title>Direktori SMA dan SMK</title>
     <meta name="description" content="Temukan, bandingkan, dan pilih SMA atau SMK sesuai kebutuhan dan rencana masa depanmu.">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
 
@@ -16,20 +15,20 @@
     <header class="navbar">
         <div class="container">
 
-            <a href="index.html" class="logo-SekolahKu">
+            <a href="{{ url('/') }}" class="logo-SekolahKu">
                 <span>SekolahKu</span>
             </a>
 
             <nav class="nav-menu" id="navMenu">
-                <a href="index.html" class="nav-link active">Beranda</a>
-                <a href="pages/perbandingan.html" class="nav-link">Perbandingan</a>
-                <a href="pages/rekomendasi.html" class="nav-link">Rekomendasi</a>
-                <a href="pages/tentang.html" class="nav-link">Tentang Kami</a>
+                <a href="{{ url('/') }}" class="nav-link active">Beranda</a>
+                <a href="{{ url('/perbandingan') }}" class="nav-link">Perbandingan</a>
+                <a href="{{ url('/peta') }}" class="nav-link">Peta & Rekomendasi</a>
+                <a href="{{ url('/tentang') }}" class="nav-link">Tentang Kami</a>
             </nav>
 
             <div class="nav-actions">
-                <a href="login.php" class="btn-login">Masuk</a>
-                <a href="daftar.php" class="btn-primary">Daftar</a>
+                <a href="{{ url('/login') }}" class="btn-login">Masuk</a>
+                <a href="{{ url('/register') }}" class="btn-primary">Daftar</a>
             </div>
 
             <button
@@ -38,6 +37,7 @@
                 id="menuToggle"
                 aria-label="Buka menu navigasi"
                 aria-expanded="false"
+                aria-controls="navMenu"
             >
                 ☰
             </button>
@@ -69,8 +69,8 @@
                         masa depanmu.
                     </p>
 
-                    <!-- FORM PENCARIAN -->
                     <div class="pilih-jenjang">
+
                         <label class="jenjang-card">
                             <input type="radio" name="jenjang" value="SMA">
                             <div class="jenjang-content">
@@ -88,6 +88,7 @@
                                 <span>Jelajahi SMK</span>
                             </div>
                         </label>
+
                     </div>
 
                     <div class="hero-note">
@@ -158,7 +159,7 @@
         </section>
 
         <!-- JENJANG SEKOLAH -->
-        <section class="statistics">
+        <section class="statistics" id="jenjang-sekolah">
             <div class="container">
 
                 <div class="section-heading">
@@ -211,7 +212,7 @@
         </section>
 
         <!-- FITUR UNGGULAN -->
-        <section class="features">
+        <section class="features" id="fitur">
             <div class="container">
 
                 <div class="section-heading">
@@ -237,7 +238,7 @@
                             dan jenis sekolah.
                         </p>
 
-                        <a href="pages/.html">
+                        <a href="{{ url('/peta') }}">
                             Jelajahi sekolah
                         </a>
                     </article>
@@ -253,7 +254,7 @@
                             berdasarkan data yang tersedia.
                         </p>
 
-                        <a href="pages/perbandingan.html">
+                        <a href="{{ url('/perbandingan') }}">
                             Bandingkan sekolah
                         </a>
                     </article>
@@ -268,7 +269,7 @@
                             lokasi, minat, dan kebutuhanmu.
                         </p>
 
-                        <a href="pages/rekomendasi.html">
+                        <a href="{{ url('/peta') }}">
                             Lihat rekomendasi
                         </a>
                     </article>
@@ -297,8 +298,14 @@
                             Mulai perjalananmu menemukan SMA atau SMK
                             yang sesuai dengan harapan dan kebutuhanmu.
                         </p>
-    
+
+                        <a class="btn-primary" href="{{ url('/peta') }}">
+                            Jelajahi Sekolah
+                        </a>
+                    </div>
+
                 </div>
+
             </div>
         </section>
 
@@ -311,7 +318,7 @@
             <div class="footer-main">
 
                 <div>
-                    <a href="index.html" class="logo-SekolahKu">
+                    <a href="{{ url('/') }}" class="logo-SekolahKu">
                         <span>SekolahKu</span>
                     </a>
 
@@ -326,9 +333,9 @@
                     <h4>Navigasi</h4>
 
                     <div class="footer-links">
-                        <a href="index.html">Beranda</a>
-                        <a href="pages/perbandingan.html">Perbandingan</a>
-                        <a href="pages/rekomendasi.html">Rekomendasi</a>
+                        <a href="{{ url('/') }}">Beranda</a>
+                        <a href="{{ url('/perbandingan') }}">Perbandingan</a>
+                        <a href="{{ url('/peta') }}">Rekomendasi</a>
                     </div>
                 </div>
 
@@ -336,8 +343,8 @@
                     <h4>Informasi</h4>
 
                     <div class="footer-links">
-                        <a href="pages/tentang.html">Tentang Kami</a>
-                        <a href="pages/kontak.html">Hubungi Kami</a>
+                        <a href="{{ url('/tentang') }}">Tentang Kami</a>
+                        <a href="mailto:info@sekolahku.id">Hubungi Kami</a>
                     </div>
                 </div>
 
@@ -345,7 +352,7 @@
 
             <div class="footer-bottom">
                 <p>
-                    © <span id="currentYear">2026</span> SEKOLAHKU.
+                    © <span id="currentYear">{{ date('Y') }}</span> SEKOLAHKU.
                     Semua hak dilindungi.
                 </p>
 
@@ -357,8 +364,7 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT -->
-    <script src="js/script.js"></script>
+    <script src="{{ asset('js/script.js') }}" defer></script>
 
 </body>
 </html>

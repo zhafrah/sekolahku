@@ -1540,3 +1540,41 @@ button,
     margin-bottom: 16px;
     line-height: 1.8;
 }
+/* ==========================================
+   TAMBAHAN BERANDA LARAVEL SEKOLAHKU
+========================================== */
+
+/* Animasi saat halaman digulir */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Tombol menu mobile */
+.menu-toggle {
+    cursor: pointer;
+}
+
+/* Pilihan SMA dan SMK */
+.jenjang-card {
+    cursor: pointer;
+}
+
+/* Mengurangi animasi jika pengguna memilih gerakan minimal */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
