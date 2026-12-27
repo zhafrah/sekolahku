@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+:root {
+    --biru: #1d4ed8;
+    --biru-tua: #14265c;
+    --latar: #eef3fb;
+    --putih: #fff;
+    --teks: #1f2937;
+    --redup: #5b6475;
+    --garis: #cbd5e6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--latar);
+    color: var(--teks);
+    line-height: 1.6;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 6%;
+    background: var(--biru-tua);
+}
+.navbar a { color: var(--putih); text-decoration: none; }
+.logo { font-size: 1.3rem; font-weight: 800; }
+
+.container { max-width: 760px; margin: 0 auto; padding: 36px 20px 60px; }
+
+.form-heading { margin-bottom: 24px; }
+.form-heading h1 { color: var(--biru-tua); font-size: 2rem; line-height: 1.2; margin: 4px 0 8px; }
+.form-heading p, .section-heading p, small { color: var(--redup); }
+.eyebrow { color: var(--biru); font-size: .8rem; font-weight: 600; }
+
+.form-card {
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+/* Nomor langkah pengisian */
+.section-heading { display: flex; gap: 14px; margin-bottom: 20px; }
+.section-heading > span {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--biru);
+    color: var(--putih);
+    font-weight: 800;
+}
+.section-heading h2 { font-size: 1.15rem; color: var(--biru-tua); }
+
+.form-group { margin-bottom: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+label b { color: #c62828; }
+small { display: block; margin-top: 4px; }
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    background: var(--putih);
+    color: var(--teks);
+    font: inherit;
+}
+textarea { resize: vertical; }
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+    outline: 3px solid #93b4ff;
+    outline-offset: 1px;
+}
+
+button, .success-button {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--biru);
+    color: var(--putih);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+button:hover, .success-button:hover { background: var(--biru-tua); }
+
+.form-footer { text-align: right; }
+.form-footer p { margin-bottom: 12px; color: var(--redup); }
+
+.alert { padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; }
+.alert ul { padding-left: 20px; }
+.alert-error { background: #fdecec; color: #9f1c1c; }
+.alert-success { background: #e6f6ec; color: #17603a; }
+
+.success-container {
+    max-width: 480px;
+    margin: 12vh auto;
+    padding: 36px 24px;
+    text-align: center;
+    background: var(--putih);
+    border-radius: 12px;
+}
+.success-container p { margin-bottom: 10px; }
+.success-icon { font-size: 3rem; color: #17803d; }
+.success-button { margin-top: 12px; }
+
+/* Halaman admin */
+.container:has(.table-wrapper) { max-width: 1200px; }
+.table-wrapper { overflow-x: auto; background: var(--putih); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--garis); }
+th { background: var(--biru-tua); color: var(--putih); }
+td form { display: grid; gap: 6px; min-width: 170px; }
+td a { margin-right: 8px; color: var(--biru); }
+
+@media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .form-card { padding: 18px; }
+    .form-footer button { width: 100%; }
+}

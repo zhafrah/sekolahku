@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\SekolahController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PendaftaranController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman utama SEKOLAHKU
@@ -34,3 +35,22 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::get('/admin', [AuthController::class, 'adminDashboard'])
     ->middleware(['auth', 'admin'])
     ->name('admin.dashboard');
+
+// Pendaftaran calon siswa
+Route::get('/pendaftaran', [PendaftaranController::class, 'create'])
+    ->name('pendaftaran.create');
+
+Route::post('/pendaftaran', [PendaftaranController::class, 'store'])
+    ->name('pendaftaran.store');
+
+Route::get('/pendaftaran-sukses', [PendaftaranController::class, 'sukses'])
+    ->name('pendaftaran.sukses');
+
+// Halaman pendaftaran khusus admin
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/admin/pendaftaran', [PendaftaranController::class, 'adminIndex'])
+        ->name('pendaftaran.admin');
+
+    Route::patch('/admin/pendaftaran/{id}', [PendaftaranController::class, 'updateStatus'])
+        ->name('pendaftaran.updateStatus');
+});
