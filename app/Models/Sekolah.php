@@ -23,6 +23,7 @@ class Sekolah extends Model
         'profil',
         'fasilitas',
         'jurusan',
+        'nilai_minimum',
         'kegiatan',
     ];
 }

@@ -4,9 +4,14 @@ use App\Http\Controllers\SekolahController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PendaftaranController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PetaController;
 
 // Halaman utama SEKOLAHKU
 Route::view('/', 'beranda.index')->name('beranda');
+
+// Peta, filter, dan rekomendasi sekolah
+Route::get('/peta', [PetaController::class, 'index'])
+    ->name('peta.index');
 
 // Daftar sekolah
 Route::get('/sekolah', [SekolahController::class, 'index'])
